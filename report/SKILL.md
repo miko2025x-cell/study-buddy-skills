@@ -29,8 +29,11 @@ next to the project file:
   stage's Deliverables part and the Submission part). Never assume stage
   names or deliverables from another project.
 - Related notes: notes tagged `PR`, and notes that link to the project
-  file or that it links to. If it is unclear whether a note belongs to
-  this project, ask me.
+  file or that it links to. Also search the exercise notes (where the
+  course map files them) for each stage's key terms, and list the ones
+  with no tag and no link in the plan as "maybe related"; use them only
+  after my yes. If it is unclear whether a note belongs to this
+  project, ask me.
 - Also look at my vault's standing files when a deliverable names them
   (for example `CLAUDE.md`, files in `assistant/`, skills in
   `.claude/skills/`, a learning log or a changelog).
