@@ -50,7 +50,9 @@ before writing.
 
 - Top: `# <project title>: Project Report`, then `Name: TODO`, today's
   date, the picture the project file embeds (if any) as
-  `![[name.png|600]]` right under the date, then `### Overview` with
+  `![[name.png|600]]` right under the date (if it embeds none, warn me
+  in the plan and in the Report Plan: add an official or generated
+  project picture to the project file), then `### Overview` with
   2-3 plain sentences on what I built and how I tested it (from the
   concise key ideas; I review it myself), then a table of contents: one
   heading link per stage, like `[[#1. Stage name|1. Stage name]]`, so it
