@@ -10,8 +10,9 @@ Project file: $ARGUMENTS
 If this is empty, list the project files under `Projects/` and ask me
 which one. Flags come first, in any order: `PDF` also makes a PDF (see
 Finish); without it, write only the .md files. `FINAL` finishes the
-report (see Finish). Drop the flags; if the rest names more than a
-project file, it is an extra wish from me.
+report (see Finish). `GITHUB` puts the long file texts on GitHub
+(see 7). Drop the flags; if the rest names more than a project file, it
+is an extra wish from me.
 
 Names: `<project>` = the project file's name without `.md`. All output goes
 next to the project file:
@@ -84,7 +85,7 @@ before writing.
     first line under the file's heading, before the sentences. The full
     text goes under `## Appendix` at the end, one `### A<n> <file name>`
     per file. For my own tool's skill: the same, never the whole skill
-    in the stage.
+    in the stage. With `GITHUB`: links instead of full texts (see 7).
   - Changelog: in a stage only the entries that stage is about; the full
     changelog in the appendix, one block per `##` section.
 - Code blocks only for real file text or commands. In pasted file text,
@@ -165,8 +166,9 @@ instead of pasting it. Remind me to check screenshots myself.
   `<project> Report_FINAL.md` and `.pdf`. A later run starts from
   `Report_FINAL.md`.
 - After the first run on a project (it wrote `<project> Report.md`),
-  end with a reminder: `/report PDF <project>` also makes the PDF, and
-  `/report PDF FINAL <project>` keeps only the final version.
+  end with a reminder: `/report PDF <project>` also makes the PDF,
+  `/report PDF FINAL <project>` keeps only the final version, and
+  `/report GITHUB <project>` puts the long file texts on GitHub.
 - Layout check: on that PDF, or when I give you an exported PDF, read it page by page
   and list each problem with its page number: a caption or a few lines
   alone on a page, a heading at the bottom of a page, a page more than
@@ -178,6 +180,44 @@ instead of pasting it. Remind me to check screenshots myself.
   with the Better Export PDF plugin (A4, outline bookmarks on), which
   keeps the table of contents clickable. Links between notes do not
   work in the PDF.
+
+## 7. GitHub (only with `GITHUB`)
+
+Do this after my yes on the plan, before writing the report.
+1. Check: run `gh auth status`. If gh is missing or not logged in, show
+   me 3 steps: `winget install --id GitHub.cli` (and
+   `winget install --id Git.Git` if `git` is missing too), then
+   `gh auth login` (it opens the browser, where I sign in or make a free
+   account), then run `/report GITHUB <project>` again. Write the report
+   as without `GITHUB`, with the full Appendix, and say at the end that
+   GitHub was skipped. Stop here.
+2. Repo: one per project. If the Report Plan names a repo from an
+   earlier run, reuse it. Otherwise propose `<project-slug>-report`
+   (lowercase, hyphens) and ask me: this name or another, public or
+   private (private links open only for me, not for a teacher). Create
+   it with `gh repo create`, and write its URL at the top of the Report
+   Plan.
+3. Files: only the files whose full text goes to the Appendix (CLAUDE.md,
+   skills, the changelog, other long file texts), current text, same
+   names and folders as in my vault, plus a short `README.md`: the
+   project title and one line per file on what it does. Work in a fresh
+   clone in `%TEMP%\report-github\<repo>`, with its git author set to my
+   GitHub login and `<id>+<login>@users.noreply.github.com`, so my
+   email stays private.
+4. Safety before every push: scan every file for passwords, keys,
+   tokens, email addresses, phone numbers, real names other than mine
+   and paths with my user name. Show me what you found and the full file
+   list, then wait for my yes. Never push without it. Never push
+   anything from `private/`, `zz Archive/` or a `.bak` file.
+5. Push, take the commit hash, and link to it, not to main:
+   `https://github.com/<user>/<repo>/blob/<commit>/<path>`, so the report
+   shows the version I handed in.
+6. Report: under each long file's heading, the first line is
+   `[full text on GitHub](<link>)` instead of the Appendix link; keep the
+   2-3 sentences and the excerpt. `## Appendix` becomes a list: one line
+   per file, its name, what it does and its link. No full file texts.
+7. A later run with `GITHUB` pushes a new commit to the same repo and
+   updates every link to the new commit.
 
 Run it again later: write the next version of the expanded report (see
 Names), update the concise report and the plan, keep everything I wrote
